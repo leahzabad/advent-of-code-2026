@@ -36,15 +36,22 @@ pub fn rearrange(program) {
   //this function is just part 2
   // roygbv
   // rvbgyo sorting order
-  let r = string.repeat("r", times: list.count(program, fn(a) { a == "r" }))
-  let o = string.repeat("o", times: list.count(program, fn(a) { a == "o" }))
-  let y = string.repeat("y", times: list.count(program, fn(a) { a == "y" }))
-  let b = string.repeat("b", times: list.count(program, fn(a) { a == "b" }))
-  let g = string.repeat("g", times: list.count(program, fn(a) { a == "g" }))
-  let v = string.repeat("v", times: list.count(program, fn(a) { a == "v" }))
-  let res = string.concat([r, v, b, g, y, o])
+  let res =
+    list.map(["r", "v", "b", "g", "y", "o"], fn(x) {
+      string.repeat(x, times: list.count(program, fn(a) { a == x }))
+    })
+    |> string.concat()
   res
 }
+
+// old brute force solution
+//   let r = string.repeat("r", times: list.count(program, fn(a) { a == "r" }))
+//   let o = string.repeat("o", times: list.count(program, fn(a) { a == "o" }))
+//   let y = string.repeat("y", times: list.count(program, fn(a) { a == "y" }))
+//   let b = string.repeat("b", times: list.count(program, fn(a) { a == "b" }))
+//   let g = string.repeat("g", times: list.count(program, fn(a) { a == "g" }))
+//   let v = string.repeat("v", times: list.count(program, fn(a) { a == "v" }))
+//   let res = string.concat([r, v, b, g, y, o])
 
 pub fn main() {
   let assert Ok(input) = simplifile.read(from: "src/input2.txt")
